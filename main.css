@@ -3,11 +3,11 @@
 }
 
 body {
-    background: #ff8da1;
+    background: #2d4a3e;
     color: white;
     text-align: center;
     font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
-    font-size: min(18px);
+    font-size: 18px;
     padding: 16px;
     min-height: 100vh;
 }
@@ -38,6 +38,10 @@ button {
     outline: 3px dashed pink;
 }
 
+#tree.placing .gift {
+    pointer-events: none;
+}
+
 .gift {
     position: absolute;
     width: 10%;
@@ -47,7 +51,148 @@ button {
 .gift:hover {
     transform: translate(-50%, -50%) scale(1.2);
 }
- 
-#tree.placing .gift {
-    pointer-events: none;
+
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: #dfcdb4;
+    border-radius: 12px;
+    padding: 8px;
+    max-height: fit-content;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 64px;
+    height: 64px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#picker input:checked + img {
+    border-color: green;
+    background: #e8d9c4;
+}
+
+#writeBox {
+    align-self: center;
+    background-color: #e8d9c4;
+    color: green;
+    text-align: left;
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+    border: none;
+}
+
+#writeBox::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#writeBox label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+#writeBox input[type="text"],
+#writeBox textarea {
+    display: block;
+    width: 100%;
+    border: 1px solid #c5b89d;
+    background-color: #dfcdb4;
+    color: green;
+    border-radius: 8px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#writeBox textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+#writeBox button {
+    margin-top: 5%;
+}
+
+#writeBox h2 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+#writeBox p {
+    color: green;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: -16px;
+}
+
+p {
+    color: white;
+    margin-bottom: 24px;
+}
+
+#readBox {
+    background-color: #e8d9c4;
+    color: #1f5e24;
+    border: none;
+    border-radius: 24px;
+    padding: 24px 20px;
+    max-width: 300px;
+    width: 90%;
+    text-align: center;
+    margin: auto;
+}
+
+#readBox::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#readGift {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+#readMessage {
+    background-color: #dfcdb4;
+    color: green;
+    border: 1px solid #c5b89d;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+#readName {
+    color: green;
+    font-size: 15px;
+    font-style: italic;
+    opacity: 0.8;
+    margin: 0 0 18px 0;
+}
+
+#closeButton:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #144d17;
 }
